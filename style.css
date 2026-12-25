@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .play :focus-visible { outline-color: var(--yellow); }
 .desk { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; align-items: stretch; }
 .job, .mail { background: var(--card); color: var(--ink); border-radius: 14px; }
-.job { padding: 24px; display: flex; flex-direction: column; position: relative; min-height: 372px; }
+.job { padding: 24px; display: flex; flex-direction: column; position: relative; min-height: 520px; }
 .job h3 { font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
 .job .firm { color: var(--soft); margin-top: 6px; }
 .job ul { list-style: none; margin: 20px 0; padding: 0; }
@@ -62,12 +62,51 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .coins { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
 .coins img { width: 26px; }
 #mails { display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px; flex: 1; }
+.mail.invite { background: var(--yellow); }
+.mail.invite strong, .mail.invite .paid { color: var(--ink); }
 .mail { padding: 14px 16px; min-height: 124px; line-height: 1.42; font-size: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
 .mail strong { font-size: 15px; color: var(--soft); font-weight: 600; }
 .mail .paid { font-size: 15px; font-weight: 700; color: var(--green); }
 .mail.new { animation: drop .3s ease-out; }
 @keyframes drop { from { translate: 0 -16px; opacity: 0; } }
 .score { margin-top: 22px; font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* Playable part: invitation, interview and the end */
+.job:focus { outline: none; }
+.job { scroll-margin-top: 16px; }
+.job > .btn { margin-top: auto; }
+.job .body { margin-top: 12px; }
+.job .paid { margin-top: 14px; font-weight: 700; color: var(--green); }
+.letter h3 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.08; }
+.letter.invited { background: var(--yellow); }
+.letter.invited .firm { color: var(--ink); }
+.letter .firm { margin: 0 0 10px; }
+.letter .body { font-size: 20px; line-height: 1.45; }
+.job > * { flex: none; }
+.who { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.who .face { flex: none; width: 128px; }
+.who .firm { margin: 0; font-size: 15px; }
+.who strong { font-size: 18px; line-height: 1.25; display: block; }
+.who .about { font-size: 15px; line-height: 1.4; color: var(--soft); margin-top: 3px; }
+.tag { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 6px; background: var(--yellow); font-size: 15px; font-weight: 700; }
+.talk h3 { font-size: 23px; line-height: 1.22; }
+.answers { display: grid; gap: 10px; margin-top: auto; padding-top: 18px; }
+.answer { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); text-align: left; font-weight: 600; line-height: 1.3; }
+.answer span { font-size: 22px; }
+.answer:hover { border-color: var(--blue); }
+.answer:active { background: var(--faint); }
+.play .job :focus-visible { outline-color: var(--blue); }
+.after { align-items: center; text-align: center; }
+.after .face { width: 240px; }
+.after .btn { align-self: stretch; }
+.label { margin: 14px 0 8px; font-size: 17px; }
+.good .label { color: var(--green); } .bad .label { color: var(--soft); } .terrible .label { color: var(--red); }
+.terrible .face { animation: shake .4s; }
+.end { align-items: center; text-align: center; }
+.end .face { width: 170px; }
+.end h3 { margin-top: 12px; font-size: 34px; }
+.end .body { margin-top: 6px; }
+.links { display: grid; gap: 10px; width: 100%; margin-top: auto; padding-top: 18px; }
 
 /* Interviewers */
 .faces { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 36px 24px; margin-top: 40px; }
@@ -127,7 +166,7 @@ footer p { margin-top: 12px; color: #c9d1de; max-width: 46em; }
 @media (max-width: 420px) { .job { padding: 20px 16px; } .job li { gap: 8px; font-size: 16px; line-height: 1.3; } .job li img { width: 32px; } .job li b { font-size: 14px; } .top { gap: 0 16px; } .top .home span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .mail.new, .faces .shake img { animation: none; }
+  .mail.new, .terrible .face, .faces .shake img { animation: none; }
   .stamp.hit { animation: still .7s; }
   @keyframes still { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 }
